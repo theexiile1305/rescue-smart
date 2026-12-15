@@ -76,6 +76,28 @@ export default async function ServicePage({ params }: PageProps) {
     },
   };
 
+  const pageUrl = `https://www.rescuesmart.de/leistungen/${service.slug}`;
+  const modified = new Date(`${service.lastModified}T00:00:00Z`);
+  const modifiedLabel = modified.toLocaleDateString("de-DE", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: service.title,
+    inLanguage: "de",
+    dateModified: service.lastModified,
+    isPartOf: { "@id": "https://www.rescuesmart.de/#website" },
+    about: { "@id": "https://www.rescuesmart.de/#organization" },
+    author: { "@id": "https://www.rescuesmart.de/#anabelle-hofner" },
+  };
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -97,7 +119,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      {[courseJsonLd, breadcrumbJsonLd].map((jsonLd) => (
+      {[webPageJsonLd, courseJsonLd, breadcrumbJsonLd].map((jsonLd) => (
         <script
           key={jsonLd["@type"]}
           type="application/ld+json"
@@ -124,6 +146,14 @@ export default async function ServicePage({ params }: PageProps) {
         </p>
         <p className="mt-4 leading-relaxed text-slate-600">
           {service.audience}
+        </p>
+        <p className="mt-4 text-sm text-slate-500">
+          Kursleitung:{" "}
+          <Link href="/about" className="text-primary-700 hover:underline">
+            Anabelle Hofner
+          </Link>
+          {" · "}Stand:{" "}
+          <time dateTime={service.lastModified}>{modifiedLabel}</time>
         </p>
 
         <section className="mt-10">
@@ -161,6 +191,47 @@ export default async function ServicePage({ params }: PageProps) {
             <p className="mt-4 leading-relaxed text-slate-600">
               <CitedText text={section.text} order={refOrder} />
             </p>
+            {section.table && (
+              <table className="mt-4 w-full border-collapse text-left text-sm text-slate-600">
+                <caption className="pb-2 text-left text-slate-500">
+                  <CitedText text={section.table.caption} order={refOrder} />
+                </caption>
+                <thead>
+                  <tr className="bg-primary-50 text-primary-700">
+                    {section.table.head.map((h) => (
+                      <th
+                        key={h}
+                        scope="col"
+                        className="px-4 py-2 font-semibold"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]} className="border-b border-slate-200">
+                      {row.map((cell, i) =>
+                        i === 0 ? (
+                          <th
+                            key={cell}
+                            scope="row"
+                            className="px-4 py-2 font-medium"
+                          >
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={cell} className="px-4 py-2">
+                            {cell}
+                          </td>
+                        ),
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </section>
         ))}
 

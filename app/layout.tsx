@@ -29,6 +29,10 @@ const organizationJsonLd = {
     longitude: 11.397114,
   },
   founder: { "@id": "https://www.rescuesmart.de/#anabelle-hofner" },
+  hasMap: "https://maps.google.com/?cid=6055200068506144355",
+  knowsLanguage: ["de", "en"],
+  // Only list profiles that exist and carry the same name, address and phone
+  // (LinkedIn, Xing, Facebook, Instagram, YouTube, directories). Add them here.
   sameAs: ["https://maps.google.com/?cid=6055200068506144355"],
   areaServed: [
     { "@type": "AdministrativeArea", name: "Landkreis Starnberg" },
@@ -47,7 +51,15 @@ const personJsonLd = {
   "@id": "https://www.rescuesmart.de/#anabelle-hofner",
   name: "Anabelle Hofner",
   jobTitle: "Trainerin für Erste Hilfe und Gründerin von Rescue Smart",
+  description:
+    "Physiotherapeutin, staatlich geprüfte Kinderpflegerin und ehrenamtliche Rettungssanitäterin; zertifizierte MHFA- und MHFA-Youth-Ersthelferin.",
   url: "https://www.rescuesmart.de/about",
+  knowsAbout: [
+    "Erste Hilfe",
+    "Herz-Lungen-Wiederbelebung",
+    "AED",
+    "Mental Health First Aid",
+  ],
   worksFor: { "@id": "https://www.rescuesmart.de/#organization" },
 };
 
