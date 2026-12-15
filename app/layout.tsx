@@ -20,6 +20,11 @@ const organizationJsonLd = {
     addressLocality: "Berg",
     addressCountry: "DE",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 47.9278261,
+    longitude: 11.397114,
+  },
   sameAs: ["https://maps.google.com/?cid=6055200068506144355"],
   areaServed: [
     { "@type": "AdministrativeArea", name: "Landkreis Starnberg" },
