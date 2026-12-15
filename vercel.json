@@ -1,12 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "nextjs",
-  "redirects": [
-    {
-      "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "rescuesmart.de" }],
-      "destination": "https://www.rescuesmart.de/:path",
-      "permanent": true
-    }
-  ]
+  "framework": "nextjs"
 }

@@ -3,8 +3,7 @@ import Link from "next/link";
 import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title:
-    "Einzugsgebiet: Erste-Hilfe-Kurse in Starnberg, Wolfratshausen, Weilheim & München",
+  title: "Einzugsgebiet: Erste-Hilfe-Kurse im Raum Starnberg & München",
   description:
     "Rescue Smart aus Berg bietet Erste-Hilfe-Kurse und Inhouse-Schulungen in den Landkreisen Starnberg, Bad Tölz-Wolfratshausen, Weilheim-Schongau und in München.",
 };
