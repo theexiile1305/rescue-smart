@@ -28,7 +28,7 @@ export default function ImpressumPage() {
                 <dd>
                   Wolfratshauser Str. 15
                   <br />
-                  8235 Berg, Deutschland
+                  82335 Berg, Deutschland
                 </dd>
               </div>
               <div>

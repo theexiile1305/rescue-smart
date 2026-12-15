@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://rescuesmart.de/sitemap.xml",
+    sitemap: "https://www.rescuesmart.de/sitemap.xml",
   };
 }

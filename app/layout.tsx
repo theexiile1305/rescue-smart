@@ -3,14 +3,32 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Rescue Smart",
+  url: "https://www.rescuesmart.de/",
+  logo: "https://www.rescuesmart.de/logo.png",
+  telephone: "+49 817 148 088 56",
+  email: "rescuesmart@anabellehofner.de",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Wolfratshauser Str. 15",
+    postalCode: "82335",
+    addressLocality: "Berg",
+    addressCountry: "DE",
+  },
+};
+
 export const metadata: Metadata = {
   title: {
-    default:
-      "Rescue Smart - Erste-Hilfe-Ausbildung für Unternehmen & Führerschein",
+    default: "Rescue Smart: Erste-Hilfe-Kurse für Betriebe & Führerschein",
     template: "%s | Rescue Smart",
   },
   description:
-    "Rescue Smart bietet konforme Erste-Hilfe-Ausbildung nach DGUV sowie FeV für Unternehmen und Führerschein-Kurse. Exzellente Schulungen aus der Praxis für die Praxis.",
+    "Rescue Smart bietet DGUV- und FeV-konforme Erste-Hilfe-Kurse für Unternehmen und Führerschein. Exzellente Schulungen aus der Praxis für die Praxis.",
+  metadataBase: new URL("https://www.rescuesmart.de"),
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "de_DE",
@@ -26,6 +44,12 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body className="flex min-h-screen flex-col bg-white text-slate-800 antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary-700 focus:px-4 focus:py-2 focus:text-white"

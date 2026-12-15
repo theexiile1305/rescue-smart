@@ -150,7 +150,7 @@ export default function ContactPage() {
             </div>
             <div>
               <dt className="font-medium text-slate-700">Adresse</dt>
-              <dd>Wolfratshasuer Str. 15, 8235 Berg, Deutschland</dd>
+              <dd>Wolfratshauser Str. 15, 82335 Berg, Deutschland</dd>
             </div>
           </dl>
         </div>
