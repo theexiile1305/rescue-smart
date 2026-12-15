@@ -150,10 +150,10 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2">
               Impressum:{" "}
               <a
-                href="https://rescuesmart.de/impressum"
+                href="https://www.rescuesmart.de/impressum"
                 className="hover:text-primary-700 underline"
               >
-                https://rescuesmart.de/impressum
+                https://www.rescuesmart.de/impressum
               </a>
             </p>
           </section>

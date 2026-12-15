@@ -5,10 +5,12 @@ import HardHatIcon from "@/components/icons/HardHatIcon";
 import RefreshIcon from "@/components/icons/RefreshIcon";
 import BoltIcon from "@/components/icons/BoltIcon";
 import CarIcon from "@/components/icons/CarIcon";
+import { services as serviceDetails } from "@/lib/services";
 
 const services = [
   {
     title: "Ausbildung betriebliche Ersthelfende",
+    href: `/leistungen/${serviceDetails[0].slug}`,
     description:
       "DGUV-konforme Grundausbildung für Ersthelfende in Unternehmen. Vermittelt alle notwendigen Kenntnisse zur Erstversorgung bei Arbeitsunfällen.",
     features: [
@@ -21,6 +23,7 @@ const services = [
   },
   {
     title: "Fortbildung betriebliche Ersthelfende",
+    href: `/leistungen/${serviceDetails[1].slug}`,
     description:
       "Auffrischung und Vertiefung der Kenntnisse für bereits ausgebildete betriebliche Ersthelfende. Pflicht alle 2 Jahre gemäß DGUV.",
     features: [
@@ -33,6 +36,7 @@ const services = [
   },
   {
     title: "Erste Hilfe für Führerschein",
+    href: `/leistungen/${serviceDetails[2].slug}`,
     description:
       "Pflicht-Kurs für alle Führerscheinklassen gemäß § 19 FeV. Vermittelt grundlegende Kenntnisse für Notfälle im Straßenverkehr und Alltag.",
     features: [
@@ -45,6 +49,7 @@ const services = [
   },
   {
     title: "AED-Simulation & Notfalltraining",
+    href: `/leistungen/${serviceDetails[3].slug}`,
     description:
       "Spezialisierte Schulungen für medizinische Einrichtungen, Feuerwehr und Organisationen mit besonderen Anforderungen.",
     features: [
@@ -200,6 +205,7 @@ export default function Home() {
                 description={kurs.description}
                 features={kurs.features}
                 icon={kurs.icon}
+                href={kurs.href}
               />
             ))}
           </div>
