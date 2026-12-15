@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { services } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: "Über uns: Trainer aus dem Rettungsdienst",
@@ -97,6 +99,29 @@ export default function AboutPage() {
                   />
                 </svg>
                 {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold text-slate-900">Unsere Kurse</h2>
+          <p className="mt-4 leading-relaxed text-slate-600">
+            Wir bieten die Ausbildung und Fortbildung betrieblicher
+            Ersthelfender, den Erste-Hilfe-Kurs für den Führerschein sowie AED-
+            und Notfalltraining an. Die Kurse nach DGUV und FeV umfassen 9
+            Unterrichtseinheiten und finden an einem Tag statt, entweder als
+            Inhouse-Schulung in Ihrem Betrieb oder als offener Kurs.
+          </p>
+          <ul className="mt-4 space-y-2">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={`/leistungen/${s.slug}`}
+                  className="text-primary-700 hover:underline"
+                >
+                  {s.title}
+                </Link>
               </li>
             ))}
           </ul>

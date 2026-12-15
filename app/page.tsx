@@ -5,10 +5,12 @@ import HardHatIcon from "@/components/icons/HardHatIcon";
 import RefreshIcon from "@/components/icons/RefreshIcon";
 import BoltIcon from "@/components/icons/BoltIcon";
 import CarIcon from "@/components/icons/CarIcon";
+import { services as serviceDetails } from "@/lib/services";
 
 const services = [
   {
     title: "Ausbildung betriebliche Ersthelfende",
+    href: `/leistungen/${serviceDetails[0].slug}`,
     description:
       "DGUV-konforme Grundausbildung für Ersthelfende in Unternehmen. Vermittelt alle notwendigen Kenntnisse zur Erstversorgung bei Arbeitsunfällen.",
     features: [
@@ -21,6 +23,7 @@ const services = [
   },
   {
     title: "Fortbildung betriebliche Ersthelfende",
+    href: `/leistungen/${serviceDetails[1].slug}`,
     description:
       "Auffrischung und Vertiefung der Kenntnisse für bereits ausgebildete betriebliche Ersthelfende. Pflicht alle 2 Jahre gemäß DGUV.",
     features: [
@@ -33,6 +36,7 @@ const services = [
   },
   {
     title: "Erste Hilfe für Führerschein",
+    href: `/leistungen/${serviceDetails[2].slug}`,
     description:
       "Pflicht-Kurs für alle Führerscheinklassen gemäß § 19 FeV. Vermittelt grundlegende Kenntnisse für Notfälle im Straßenverkehr und Alltag.",
     features: [
@@ -45,6 +49,7 @@ const services = [
   },
   {
     title: "AED-Simulation & Notfalltraining",
+    href: `/leistungen/${serviceDetails[3].slug}`,
     description:
       "Spezialisierte Schulungen für medizinische Einrichtungen, Feuerwehr und Organisationen mit besonderen Anforderungen.",
     features: [
@@ -90,60 +95,26 @@ const whyRescueSmart = [
   },
 ];
 
-const testimonials = [
+const steps = [
   {
-    quote:
-      "Die Inhouse-Schulung von RescueSmart war hervorragend. Unsere Mitarbeiter fühlen sich jetzt deutlich sicherer bei der Erstversorgung.",
-    author: "K. Meier",
-    role: "Personalleitung, Fertigungsindustrie, München",
+    title: "Anfrage senden",
+    description:
+      "Nennen Sie uns Kursart, Teilnehmerzahl, Inhouse oder offener Kurs und Ihren Wunschtermin.",
   },
   {
-    quote:
-      "Dank der DGUV-konformen Ausbildung sind wir als Unternehmen bestens aufgestellt. Sehr professionelle Trainerin!",
-    author: "T. Wagner",
-    role: "Geschäftsführer, Logistikbranche, München",
+    title: "Angebot und Termin",
+    description:
+      "Sie erhalten ein individuelles Angebot und einen Termin, auch am Wochenende. Für betriebliche Ersthelfende übernimmt in der Regel die Berufsgenossenschaft die Kosten.",
   },
   {
-    quote:
-      "Praxisnahe Inhalte und flexible Terminplanung. Die Schulung hat unser Team nachhaltig gestärkt. Wir buchen jedes Jahr aufs Neue.",
-    author: "S. Becker",
-    role: "Sicherheitsbeauftragter, Baugewerbe, München",
+    title: "Kurs an einem Tag",
+    description:
+      "9 Unterrichtseinheiten à 45 Minuten in Gruppen mit maximal 20 Teilnehmenden, mit viel Praxis an realistischen Fallbeispielen.",
   },
   {
-    quote:
-      "Unsere Pflegekräfte sind nach der Schulung deutlich sicherer im Umgang mit Notfallsituationen. Absolut empfehlenswert!",
-    author: "M. Huber",
-    role: "Pflegedienstleitung, Gesundheitswesen, Augsburg",
-  },
-  {
-    quote:
-      "Endlich eine Erste-Hilfe-Schulung, die wirklich auf unsere Branche eingeht. Realitätsnah, kompetent und sehr gut organisiert.",
-    author: "A. Köhler",
-    role: "Betriebsleitung, Gastronomie, Rosenheim",
-  },
-  {
-    quote:
-      "Unsere Lehrkräfte haben sich sehr sicher gefühlt nach dem Kurs. Die Vermittlung war verständlich und motivierend.",
-    author: "J. Schneider",
-    role: "Schulleitung, Bildungswesen, Landsberg am Lech",
-  },
-  {
-    quote:
-      "Hervorragende Trainerin mit echter Einsatzerfahrung. Die Mitarbeiter waren begeistert und die Inhalte blieben hängen.",
-    author: "F. Wolf",
-    role: "Personalreferent, Fertigungsindustrie, Kaufbeuren",
-  },
-  {
-    quote:
-      "Sehr empfehlenswert! Die Schulung war genau auf unsere Bedürfnisse zugeschnitten und ließ sich perfekt in den Alltag integrieren.",
-    author: "L. Maier",
-    role: "Filialleitung, Einzelhandel, Ingolstadt",
-  },
-  {
-    quote:
-      "Kompetente und einfühlsame Trainerin - das macht den Unterschied. Unser Team fühlt sich jetzt wirklich gut vorbereitet.",
-    author: "C. Braun",
-    role: "Teamleitung, Sozialwesen, Starnberg",
+    title: "Zertifikat vor Ort",
+    description:
+      "Zertifikat oder Bescheinigung erhalten Sie direkt nach dem Kurs. Für betriebliche Ersthelfende gilt es 2 Jahre, die Führerschein-Bescheinigung unbegrenzt.",
   },
 ];
 
@@ -200,6 +171,7 @@ export default function Home() {
                 description={kurs.description}
                 features={kurs.features}
                 icon={kurs.icon}
+                href={kurs.href}
               />
             ))}
           </div>
@@ -232,32 +204,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Ablauf */}
       <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Das sagen unsere Kunden
+              So läuft Ihr Kurs ab
             </h2>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {testimonials.map((t) => (
-              <blockquote
-                key={t.author}
-                className="rounded-2xl bg-slate-50 p-6"
-              >
-                <p className="text-sm leading-relaxed text-slate-600">
-                  &ldquo;<i>{t.quote}</i>&rdquo;
+          <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {steps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl bg-slate-50 p-6">
+                <span
+                  aria-hidden="true"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-700 text-sm font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {step.description}
                 </p>
-                <footer className="mt-4">
-                  <p className="text-sm font-semibold text-slate-900">
-                    {t.author}
-                  </p>
-                  <p className="text-xs text-slate-500">{t.role}</p>
-                </footer>
-              </blockquote>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

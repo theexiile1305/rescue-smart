@@ -1,9 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
+import { services } from "@/lib/services";
 
 const quickLinks = [
   { href: "/", label: "Startseite" },
   { href: "/about", label: "Über uns" },
+  ...services.map((s) => ({ href: `/leistungen/${s.slug}`, label: s.title })),
   { href: "/contact", label: "Kontakt" },
   { href: "/impressum", label: "Impressum" },
   { href: "/privacy-policy", label: "Datenschutz" },

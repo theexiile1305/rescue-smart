@@ -1,8 +1,11 @@
+import Link from "next/link";
+
 interface CourseCardProps {
   title: string;
   description: string;
   features: string[];
   icon: React.ReactNode;
+  href?: string;
 }
 
 export function CourseCard({
@@ -10,6 +13,7 @@ export function CourseCard({
   description,
   features,
   icon,
+  href,
 }: CourseCardProps) {
   return (
     <article className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -42,6 +46,14 @@ export function CourseCard({
           </li>
         ))}
       </ul>
+      {href && (
+        <Link
+          href={href}
+          className="mt-5 inline-block text-sm font-semibold text-primary-700 hover:underline"
+        >
+          Mehr erfahren<span className="sr-only">: {title}</span> &rarr;
+        </Link>
+      )}
     </article>
   );
 }

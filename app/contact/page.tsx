@@ -121,6 +121,26 @@ export default function ContactPage() {
           </button>
         </form>
 
+        <div className="mt-12">
+          <h2 className="text-lg font-semibold text-slate-900">
+            Kursanfrage: Das hilft uns bei Ihrem Angebot
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-600">
+            <li>
+              Gewünschte Kursart: Ausbildung oder Fortbildung betrieblicher
+              Ersthelfender, Erste Hilfe für den Führerschein oder
+              AED-/Notfalltraining
+            </li>
+            <li>Anzahl der Teilnehmenden (maximal 20 pro Kurs)</li>
+            <li>Inhouse-Schulung in Ihrem Betrieb oder offener Kurs</li>
+            <li>Wunschtermin, auch Wochenenden sind möglich</li>
+          </ul>
+          <p className="mt-4 text-sm text-slate-600">
+            Die Kurse nach DGUV und FeV finden an einem Tag statt und umfassen 9
+            Unterrichtseinheiten.
+          </p>
+        </div>
+
         <div className="mt-12 rounded-xl bg-slate-50 p-6">
           <h2 className="text-lg font-semibold text-slate-900">
             Direkt erreichen
@@ -147,6 +167,17 @@ export default function ContactPage() {
                   rescuesmart@anabellehofner.de
                 </a>
               </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-slate-700">Einsatzgebiet</dt>
+              <dd>
+                Landkreise Starnberg, Bad Tölz-Wolfratshausen und
+                Weilheim-Schongau sowie München und Umland
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-slate-700">Termine</dt>
+              <dd>Nach Vereinbarung, auch am Wochenende</dd>
             </div>
             <div>
               <dt className="font-medium text-slate-700">Adresse</dt>
