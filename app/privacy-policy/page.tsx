@@ -101,6 +101,14 @@ export default function PrivacyPolicyPage() {
                 </a>
               </li>
               <li>
+                <a
+                  href="#speed-insights"
+                  className="hover:text-primary-700 underline"
+                >
+                  Messung der Ladeleistung (Vercel Speed Insights)
+                </a>
+              </li>
+              <li>
                 <a href="#m182" className="hover:text-primary-700 underline">
                   Kontakt- und Anfrageverwaltung
                 </a>
@@ -876,6 +884,22 @@ export default function PrivacyPolicyPage() {
                 6 Abs. 1 S. 1 lit. f) DSGVO).
               </li>
             </ul>
+          </section>
+
+          {/* Performance-Messung */}
+          <section id="speed-insights">
+            <h2 className="text-lg font-semibold text-slate-900">
+              Messung der Ladeleistung (Vercel Speed Insights)
+            </h2>
+            <p className="mt-2">
+              Zur Verbesserung der Ladegeschwindigkeit nutzen wir Vercel Speed
+              Insights der Vercel Inc., 440 N Barranca Ave #4133, Covina, CA
+              91723, USA. Dabei werden technische Leistungsdaten (z.B.
+              Ladezeiten, Seitenpfad, Gerätetyp, Browser, Land) ohne Cookies und
+              ohne seitenübergreifende Wiedererkennung erhoben. Rechtsgrundlage
+              ist unser berechtigtes Interesse an einem stabilen und schnellen
+              Onlineangebot (Art. 6 Abs. 1 lit. f DSGVO).
+            </p>
           </section>
 
           {/* Kontakt- und Anfrageverwaltung */}

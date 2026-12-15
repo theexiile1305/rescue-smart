@@ -169,6 +169,17 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
+              <dt className="font-medium text-slate-700">Einsatzgebiet</dt>
+              <dd>
+                Landkreise Starnberg, Bad Tölz-Wolfratshausen und
+                Weilheim-Schongau sowie München und Umland
+              </dd>
+            </div>
+            <div>
+              <dt className="font-medium text-slate-700">Termine</dt>
+              <dd>Nach Vereinbarung, auch am Wochenende</dd>
+            </div>
+            <div>
               <dt className="font-medium text-slate-700">Adresse</dt>
               <dd>Wolfratshauser Str. 15, 82335 Berg, Deutschland</dd>
             </div>

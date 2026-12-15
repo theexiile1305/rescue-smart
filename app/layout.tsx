@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { connection } from "next/server";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -18,6 +20,15 @@ const organizationJsonLd = {
     addressLocality: "Berg",
     addressCountry: "DE",
   },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Landkreis Starnberg" },
+    {
+      "@type": "AdministrativeArea",
+      name: "Landkreis Bad Tölz-Wolfratshausen",
+    },
+    { "@type": "AdministrativeArea", name: "Landkreis Weilheim-Schongau" },
+    { "@type": "City", name: "München" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -36,11 +47,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Opt into dynamic rendering so Next.js can apply the per-request CSP nonce.
+  await connection();
   return (
     <html lang="de">
       <body className="flex min-h-screen flex-col bg-white text-slate-800 antialiased">
@@ -61,6 +74,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <SpeedInsights />
       </body>
     </html>
   );
