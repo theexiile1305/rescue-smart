@@ -3,6 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Seite nicht gefunden",
+  description:
+    "Diese Seite existiert nicht oder wurde verschoben. Zur Startseite von Rescue Smart oder direkt zu unseren Erste-Hilfe-Kursen.",
   robots: { index: false, follow: true },
 };
 

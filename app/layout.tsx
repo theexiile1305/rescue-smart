@@ -3,7 +3,6 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { connection } from "next/server";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -29,6 +28,7 @@ const organizationJsonLd = {
     latitude: 47.9278261,
     longitude: 11.397114,
   },
+  founder: { "@id": "https://www.rescuesmart.de/#anabelle-hofner" },
   sameAs: ["https://maps.google.com/?cid=6055200068506144355"],
   areaServed: [
     { "@type": "AdministrativeArea", name: "Landkreis Starnberg" },
@@ -39,6 +39,16 @@ const organizationJsonLd = {
     { "@type": "AdministrativeArea", name: "Landkreis Weilheim-Schongau" },
     { "@type": "City", name: "München" },
   ],
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.rescuesmart.de/#anabelle-hofner",
+  name: "Anabelle Hofner",
+  jobTitle: "Trainerin für Erste Hilfe und Gründerin von Rescue Smart",
+  url: "https://www.rescuesmart.de/about",
+  worksFor: { "@id": "https://www.rescuesmart.de/#organization" },
 };
 
 const websiteJsonLd = {
@@ -67,17 +77,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Opt into dynamic rendering so Next.js can apply the per-request CSP nonce.
-  await connection();
   return (
     <html lang="de">
       <body className="flex min-h-screen flex-col bg-white text-slate-800 antialiased">
-        {[organizationJsonLd, websiteJsonLd].map((jsonLd) => (
+        {[organizationJsonLd, personJsonLd, websiteJsonLd].map((jsonLd) => (
           <script
             key={jsonLd["@type"]}
             type="application/ld+json"

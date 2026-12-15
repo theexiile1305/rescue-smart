@@ -2,6 +2,32 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, services } from "@/lib/services";
+import { collectRefs, sources, stripRefs } from "@/lib/sources";
+
+/** Renders text with [[id]] markers as numbered superscript links to #quelle-n. */
+function CitedText({ text, order }: { text: string; order: string[] }) {
+  const parts = text.split(/(\[\[\w+\]\])/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\[\[(\w+)\]\]$/);
+        if (!m) return part;
+        const n = order.indexOf(m[1]) + 1;
+        return (
+          <sup key={i}>
+            <a
+              href={`#quelle-${n}`}
+              className="px-0.5 text-primary-700 hover:underline"
+              aria-label={`Quelle ${n}`}
+            >
+              [{n}]
+            </a>
+          </sup>
+        );
+      })}
+    </>
+  );
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,11 +55,16 @@ export default async function ServicePage({ params }: PageProps) {
   const service = getService((await params).slug);
   if (!service) notFound();
 
+  const refOrder = collectRefs([
+    service.intro,
+    ...service.sections.map((sec) => sec.text),
+  ]);
+
   const courseJsonLd = {
     "@context": "https://schema.org",
     "@type": "Course",
     name: service.title,
-    description: service.intro,
+    description: stripRefs(service.intro),
     url: `https://www.rescuesmart.de/leistungen/${service.slug}`,
     inLanguage: "de",
     courseMode: "onsite",
@@ -89,7 +120,7 @@ export default async function ServicePage({ params }: PageProps) {
           {service.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-600">
-          {service.intro}
+          <CitedText text={service.intro} order={refOrder} />
         </p>
         <p className="mt-4 leading-relaxed text-slate-600">
           {service.audience}
@@ -128,10 +159,34 @@ export default async function ServicePage({ params }: PageProps) {
               {section.heading}
             </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
-              {section.text}
+              <CitedText text={section.text} order={refOrder} />
             </p>
           </section>
         ))}
+
+        <section className="mt-12" aria-labelledby="quellen">
+          <h2 id="quellen" className="text-lg font-semibold text-slate-900">
+            Quellen
+          </h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-600">
+            {refOrder.map((id, i) => {
+              const src = sources[id as keyof typeof sources];
+              return (
+                <li key={id} id={`quelle-${i + 1}`}>
+                  {src.label}.{" "}
+                  <a
+                    href={src.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    className="break-all text-primary-700 hover:underline"
+                  >
+                    {src.url}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
 
         <section className="mt-12 rounded-2xl bg-primary-800 p-8 text-white">
           <h2 className="text-xl font-semibold">Jetzt anfragen</h2>
