@@ -20,6 +20,7 @@ const organizationJsonLd = {
     addressLocality: "Berg",
     addressCountry: "DE",
   },
+  sameAs: ["https://maps.google.com/?cid=6055200068506144355"],
   areaServed: [
     { "@type": "AdministrativeArea", name: "Landkreis Starnberg" },
     {
