@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   }
 
   const { error } = await resend.emails.send({
-    from: "RescueSmart Kontakt <rescuesmart@anabellehofner.de>",
+    from: "Rescue Smart Kontakt <rescuesmart@anabellehofner.de>",
     to: "rescuesmart@anabellehofner.de",
     replyTo: email,
     subject: `Kontaktanfrage von ${name}`,

@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: PageProps) {
     courseMode: "onsite",
     teaches: service.curriculum,
     provider: {
-      "@type": "EducationalOrganization",
+      "@id": "https://www.rescuesmart.de/#organization",
       name: "Rescue Smart",
       url: "https://www.rescuesmart.de/",
     },
@@ -58,12 +58,6 @@ export default async function ServicePage({ params }: PageProps) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Leistungen",
-        item: "https://www.rescuesmart.de/#leistungen",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
         name: service.title,
         item: `https://www.rescuesmart.de/leistungen/${service.slug}`,
       },
