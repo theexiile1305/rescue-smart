@@ -3,45 +3,27 @@ import { services } from "@/lib/services";
 
 const BASE_URL = "https://www.rescuesmart.de";
 
-// Update when page content changes (a build timestamp tells crawlers nothing).
-const LAST_MODIFIED = "2026-12-15";
+// Bump a page's date only when its content changes (a build timestamp or one
+// shared date tells crawlers nothing). Service dates live in lib/services.ts.
+const pages = [
+  { path: "", lastModified: "2026-12-15", priority: 1.0 },
+  { path: "/about", lastModified: "2026-12-15", priority: 0.8 },
+  { path: "/einzugsgebiet", lastModified: "2026-12-15", priority: 0.7 },
+  { path: "/contact", lastModified: "2026-12-15", priority: 0.7 },
+  { path: "/impressum", lastModified: "2026-12-15", priority: 0.3 },
+  { path: "/privacy-policy", lastModified: "2026-12-15", priority: 0.3 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: BASE_URL,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/contact`,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/impressum`,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE_URL}/privacy-policy`,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    ...pages.map((p) => ({
+      url: `${BASE_URL}${p.path}`,
+      lastModified: new Date(p.lastModified),
+      priority: p.priority,
+    })),
     ...services.map((s) => ({
       url: `${BASE_URL}/leistungen/${s.slug}`,
-      lastModified: new Date(LAST_MODIFIED),
-      changeFrequency: "monthly" as const,
+      lastModified: new Date(s.lastModified),
       priority: 0.8,
     })),
   ];

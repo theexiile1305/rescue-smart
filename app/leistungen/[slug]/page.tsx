@@ -36,6 +36,8 @@ export default async function ServicePage({ params }: PageProps) {
     description: service.intro,
     url: `https://www.rescuesmart.de/leistungen/${service.slug}`,
     inLanguage: "de",
+    courseMode: "onsite",
+    teaches: service.curriculum,
     provider: {
       "@type": "EducationalOrganization",
       name: "Rescue Smart",
@@ -43,14 +45,42 @@ export default async function ServicePage({ params }: PageProps) {
     },
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Startseite",
+        item: "https://www.rescuesmart.de/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Leistungen",
+        item: "https://www.rescuesmart.de/#leistungen",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.title,
+        item: `https://www.rescuesmart.de/leistungen/${service.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(courseJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      {[courseJsonLd, breadcrumbJsonLd].map((jsonLd) => (
+        <script
+          key={jsonLd["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      ))}
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
           <Link href="/" className="hover:text-primary-700">
@@ -87,6 +117,17 @@ export default async function ServicePage({ params }: PageProps) {
           </ul>
         </section>
 
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold text-slate-900">
+            Kursinhalte im Überblick
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-600">
+            {service.curriculum.map((topic) => (
+              <li key={topic}>{topic}</li>
+            ))}
+          </ul>
+        </section>
+
         {service.sections.map((section) => (
           <section key={section.heading} className="mt-10">
             <h2 className="text-xl font-semibold text-slate-900">
@@ -101,7 +142,12 @@ export default async function ServicePage({ params }: PageProps) {
         <section className="mt-12 rounded-2xl bg-primary-800 p-8 text-white">
           <h2 className="text-xl font-semibold">Jetzt anfragen</h2>
           <p className="mt-2 text-primary-100">
-            Kontaktieren Sie uns für Termine und ein individuelles Angebot.
+            Kontaktieren Sie uns für Termine und ein individuelles Angebot. Wir
+            kommen auch zu Ihnen: Details finden Sie unter{" "}
+            <Link href="/einzugsgebiet" className="underline">
+              Einzugsgebiet
+            </Link>
+            .
           </p>
           <Link
             href="/contact"
