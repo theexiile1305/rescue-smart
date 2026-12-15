@@ -79,9 +79,9 @@ const whyRescueSmart = [
       "Ob Wochentag oder Wochenende. Wir passen uns Ihrem Zeitplan an.",
   },
   {
-    title: "Anerkennung nach DGUV und FeV",
+    title: "Ermächtigte Stelle nach DGUV und FeV",
     description:
-      "Alle unsere betrieblichen Kurse sind von der DGUV sowie FeV anerkannt und erfüllen die gesetzlichen Anforderungen.",
+      "Rescue Smart ist eine ermächtigte Stelle. Unsere Kurse erfüllen die Anforderungen der DGUV Vorschrift 1 und von § 19 FeV.",
   },
   {
     title: "Zertifikat am selben Tag",
@@ -104,7 +104,7 @@ const steps = [
   {
     title: "Angebot und Termin",
     description:
-      "Sie erhalten ein individuelles Angebot und einen Termin, auch am Wochenende. Für betriebliche Ersthelfende übernimmt in der Regel die Berufsgenossenschaft die Kosten.",
+      "Sie erhalten ein individuelles Angebot und einen Termin, auch am Wochenende. Die Lehrgangsgebühren für betriebliche Ersthelfende tragen im Standard-Lehrgang die Unfallversicherungsträger.",
   },
   {
     title: "Kurs an einem Tag",
@@ -114,7 +114,7 @@ const steps = [
   {
     title: "Zertifikat vor Ort",
     description:
-      "Zertifikat oder Bescheinigung erhalten Sie direkt nach dem Kurs. Für betriebliche Ersthelfende gilt es 2 Jahre, die Führerschein-Bescheinigung unbegrenzt.",
+      "Zertifikat oder Bescheinigung erhalten Sie direkt nach dem Kurs. Betriebliche Ersthelfende werden in der Regel alle 2 Jahre fortgebildet.",
   },
 ];
 
@@ -244,8 +244,8 @@ export default function Home() {
           </h2>
           <p className="mt-4 text-primary-100">
             Kontaktieren Sie uns für ein individuelles Angebot. Egal ob
-            Inhouse-Schulung, offener Kurs oder Ihrenn individullen
-            Anforderungen.
+            Inhouse-Schulung oder offener Kurs: Wir finden die passende Lösung
+            für Ihre individuellen Anforderungen.
           </p>
           <Link
             href="/contact"

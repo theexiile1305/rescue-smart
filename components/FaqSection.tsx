@@ -4,14 +4,14 @@ import { useState } from "react";
 
 const faqItems = [
   {
-    question: "Sind Ihre Kurse DGUV bzw. FeV anerkannt?",
+    question: "Sind Ihre Kurse nach DGUV bzw. FeV anerkannt?",
     answer:
-      "Ja, alle unsere betrieblichen Erste-Hilfe-Kurse sind von der DGUV (Deutsche Gesetzliche Unfallversicherung) sowie der FeV (Fahrerlaubnis-Verordnung) offiziell anerkannt und erfüllen die dafür nötigen Anforderungen.",
+      "Ja. Rescue Smart ist eine ermächtigte Stelle für die Erste-Hilfe-Ausbildung. Unsere betrieblichen Kurse erfüllen die Anforderungen der DGUV Vorschrift 1, und der Führerscheinkurs entspricht § 19 der Fahrerlaubnis-Verordnung (FeV).",
   },
   {
     question: "Wie lange ist das Zertifikat gültig?",
     answer:
-      "Das Zertifikat für betriebliche Ersthelfer ist 2 Jahre gültig. Danach ist eine Fortbildung (9 UE) erforderlich. Die Bescheinigung für den Führerschein ist unbegrenzt gültig.",
+      "Betriebliche Ersthelfende müssen in der Regel alle 2 Jahre fortgebildet werden (9 UE). Für den Führerschein ist die Schulung nach § 19 FeV nachzuweisen. Bei einer späteren Erweiterung der Fahrerlaubnis ist kein neuer Nachweis nötig.",
   },
   {
     question:
@@ -22,12 +22,12 @@ const faqItems = [
   {
     question: "Was kostet ein Erste-Hilfe-Kurs?",
     answer:
-      "Die Kosten variieren je nach Kursart und Teilnehmerzahl. Für betriebliche Ersthelfer werden die Kosten in der Regel von der zuständigen Berufsgenossenschaft übernommen. Kontaktieren Sie uns für ein individuelles Angebot.",
+      "Die Kosten variieren je nach Kursart und Teilnehmerzahl. Die Lehrgangsgebühren des Standard-Lehrgangs für betriebliche Ersthelfende tragen die Unfallversicherungsträger als Pauschale, Entgeltfortzahlung und Fahrtkosten trägt das Unternehmen. Kontaktieren Sie uns für ein individuelles Angebot.",
   },
   {
     question: "Gibt es ein Mindestalter für die Teilnahme?",
     answer:
-      "Für den Führerschein-Kurs müssen Teilnehmer mindestens 15 Jahre alt sein. Für betriebliche Kurse gibt es kein Mindestalter, jedoch müssen die Teilnehmer im Unternehmen beschäftigt sein.",
+      "Sprechen Sie uns bei Fragen zur Teilnahme einfach vor der Anmeldung an. Wir klären das gerne im Einzelfall.",
   },
   {
     question: "In welcher Sprache finden die Kurse statt?",

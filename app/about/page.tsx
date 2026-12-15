@@ -21,13 +21,14 @@ export default function AboutPage() {
           <p className="mt-4 leading-relaxed text-slate-600">
             Rescue Smart steht für fundierte Erste-Hilfe-Ausbildung aus einer
             Hand - getragen von echter Einsatzerfahrung und interdisziplinärer
-            Fachkompetenz. Hinter Rescue Smart steht eine Person: hauptberuflich
-            Physiotherapeutin, staatlich geprüfte Kinderpflegerin und
-            ehrenamtliche Rettungssanitäterin bei verschiedenen
+            Fachkompetenz. Hinter Rescue Smart steht Anabelle Hofner:
+            hauptberuflich Physiotherapeutin, staatlich geprüfte Kinderpflegerin
+            und ehrenamtliche Rettungssanitäterin bei verschiedenen
             Hilfsorganisationen im Rettungsdienst. Als zertifizierte MHFA- und
             MHFA-Youth-Ersthelferin verbindet sie körperliche und psychische
             Gesundheit in ihrer Arbeit und befähigt Menschen, in
-            Notfallsituationen kompetent und sicher zu handeln.
+            Notfallsituationen kompetent und sicher zu handeln. Rescue Smart ist
+            eine ermächtigte Stelle für die Erste-Hilfe-Ausbildung.
           </p>
         </section>
 
