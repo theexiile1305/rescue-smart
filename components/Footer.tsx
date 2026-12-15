@@ -6,6 +6,7 @@ const quickLinks = [
   { href: "/", label: "Startseite" },
   { href: "/about", label: "Über uns" },
   ...services.map((s) => ({ href: `/leistungen/${s.slug}`, label: s.title })),
+  { href: "/einzugsgebiet", label: "Einzugsgebiet" },
   { href: "/contact", label: "Kontakt" },
   { href: "/impressum", label: "Impressum" },
   { href: "/privacy-policy", label: "Datenschutz" },

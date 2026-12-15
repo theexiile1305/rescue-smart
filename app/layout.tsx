@@ -8,10 +8,11 @@ import { connection } from "next/server";
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
+  "@id": "https://www.rescuesmart.de/#organization",
   name: "Rescue Smart",
   url: "https://www.rescuesmart.de/",
   logo: "https://www.rescuesmart.de/logo.png",
-  telephone: "+49 817 148 088 56",
+  telephone: "+4981714808856",
   email: "rescuesmart@anabellehofner.de",
   address: {
     "@type": "PostalAddress",
@@ -35,6 +36,16 @@ const organizationJsonLd = {
     { "@type": "AdministrativeArea", name: "Landkreis Weilheim-Schongau" },
     { "@type": "City", name: "München" },
   ],
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.rescuesmart.de/#website",
+  url: "https://www.rescuesmart.de/",
+  name: "Rescue Smart",
+  inLanguage: "de",
+  publisher: { "@id": "https://www.rescuesmart.de/#organization" },
 };
 
 export const metadata: Metadata = {
@@ -63,12 +74,15 @@ export default async function RootLayout({
   return (
     <html lang="de">
       <body className="flex min-h-screen flex-col bg-white text-slate-800 antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        {[organizationJsonLd, websiteJsonLd].map((jsonLd) => (
+          <script
+            key={jsonLd["@type"]}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        ))}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary-700 focus:px-4 focus:py-2 focus:text-white"

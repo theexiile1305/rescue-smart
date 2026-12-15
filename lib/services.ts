@@ -8,6 +8,10 @@ export interface ServiceDetail {
   audience: string;
   facts: string[];
   sections: { heading: string; text: string }[];
+  /** Typical course topics. DRAFT from the public DGUV/FeV outline: owner must review. */
+  curriculum: string[];
+  /** Last meaningful content change (YYYY-MM-DD), used for the sitemap. */
+  lastModified: string;
 }
 
 const COMMON_FACTS = [
@@ -54,6 +58,17 @@ export const services: ServiceDetail[] = [
         text: "Das Zertifikat ist 2 Jahre gültig. Danach ist eine Fortbildung erforderlich.",
       },
     ],
+    curriculum: [
+      "Absichern der Unfallstelle, Notruf und Rettungskette",
+      "Beurteilen von Bewusstsein und Atmung, stabile Seitenlage",
+      "Herz-Lungen-Wiederbelebung (HLW) und Einsatz eines AED",
+      "Versorgung von Blutungen, Wunden und Verbänden",
+      "Maßnahmen bei Schock, Verbrennungen und Verätzungen",
+      "Knochenbrüche, Gelenk- und Kopfverletzungen",
+      "Erste Hilfe bei akuten Erkrankungen (z. B. Herzinfarkt, Schlaganfall, Krampfanfall)",
+      "Betriebliche Besonderheiten: Meldewege, Verbandbuch, Verhalten bei Arbeitsunfällen",
+    ],
+    lastModified: "2026-12-15",
   },
   {
     slug: "erste-hilfe-fortbildung-betriebe",
@@ -86,6 +101,14 @@ export const services: ServiceDetail[] = [
         text: "Ob Wochentag oder Wochenende, wir passen uns Ihrem Zeitplan an. Die Kosten variieren je nach Teilnehmerzahl. Für betriebliche Ersthelfende werden sie in der Regel von der zuständigen Berufsgenossenschaft übernommen. Fragen Sie uns nach einem individuellen Angebot.",
       },
     ],
+    curriculum: [
+      "Wiederholung der Rettungskette und des Notrufs",
+      "Auffrischung Herz-Lungen-Wiederbelebung (HLW) und AED-Einsatz",
+      "Vertiefung: Blutungen, Wunden, Schock und Verbrennungen",
+      "Aktuelle Richtlinien und Änderungen seit der letzten Schulung",
+      "Praktische Übungen anhand betriebsnaher Fallbeispiele",
+    ],
+    lastModified: "2026-12-15",
   },
   {
     slug: "erste-hilfe-kurs-fuehrerschein",
@@ -120,6 +143,15 @@ export const services: ServiceDetail[] = [
         text: "Die Kosten variieren je nach Kursart und Teilnehmerzahl. Schreiben Sie uns über das Kontaktformular oder rufen Sie an, wir nennen Ihnen Termine und Preis.",
       },
     ],
+    curriculum: [
+      "Absichern der Unfallstelle und Notruf im Straßenverkehr",
+      "Rettung aus dem Fahrzeug und Beurteilen von Bewusstsein und Atmung",
+      "Stabile Seitenlage und Herz-Lungen-Wiederbelebung (HLW)",
+      "Versorgung von Blutungen, Wunden und Verbänden",
+      "Schock, Verbrennungen und Knochenbrüche",
+      "Erste Hilfe bei akuten Erkrankungen und Notfällen im Alltag",
+    ],
+    lastModified: "2026-12-15",
   },
   {
     slug: "aed-training-notfalltraining",
@@ -148,6 +180,14 @@ export const services: ServiceDetail[] = [
         text: "Inhalte und Umfang richten sich nach den Anforderungen Ihrer Einrichtung oder Organisation. Beschreiben Sie uns Ihren Bedarf, wir erstellen Ihnen ein individuelles Angebot.",
       },
     ],
+    curriculum: [
+      "Sicherer Umgang mit dem AED: Einschalten, Elektroden, Analyse, Schock",
+      "Herz-Lungen-Wiederbelebung im Team",
+      "Notfallszenarien unter realistischen Bedingungen",
+      "Kommunikation und Rollenverteilung im Notfall",
+      "Nachbesprechung und individuelle Schwerpunkte Ihrer Einrichtung",
+    ],
+    lastModified: "2026-12-15",
   },
 ];
 
