@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
+// CSP without a per-request nonce, so pages stay static and CDN-cacheable.
+// Next's inline flight-data scripts cannot carry a build-time nonce, hence
+// 'unsafe-inline' for scripts; experimental.sri adds integrity hashes to the
+// external script files. All other directives stay strict. Dev also needs
+// unsafe-eval for React.
+const isDev = process.env.NODE_ENV === "development";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  // Styles stay inline-capable: React style attributes cannot carry a nonce.
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -15,6 +37,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: { sri: { algorithm: "sha256" } },
   async headers() {
     return [
       {
