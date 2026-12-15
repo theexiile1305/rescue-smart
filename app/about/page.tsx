@@ -72,7 +72,7 @@ export default function AboutPage() {
 
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-slate-900">
-            Warum RescueSmart?
+            Warum Rescue Smart?
           </h2>
           <ul className="mt-4 space-y-3">
             {[

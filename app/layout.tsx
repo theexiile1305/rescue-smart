@@ -7,11 +7,14 @@ import { connection } from "next/server";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": "ProfessionalService",
   "@id": "https://www.rescuesmart.de/#organization",
   name: "Rescue Smart",
   url: "https://www.rescuesmart.de/",
+  description:
+    "Erste-Hilfe-Kurse nach DGUV und FeV für Betriebe, Führerschein und Organisationen als offener Kurs in Berg oder als Inhouse-Schulung.",
   logo: "https://www.rescuesmart.de/logo.png",
+  image: "https://www.rescuesmart.de/logo.png",
   telephone: "+4981714808856",
   email: "rescuesmart@anabellehofner.de",
   address: {
