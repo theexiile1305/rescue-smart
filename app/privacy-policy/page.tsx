@@ -133,7 +133,7 @@ export default function PrivacyPolicyPage() {
               <br />
               Wolfratshauser Str. 15
               <br />
-              8235 Berg
+              82335 Berg
             </p>
             <p className="mt-2">
               Vertretungsberechtigte Personen: Anabelle Hof

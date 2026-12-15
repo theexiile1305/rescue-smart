@@ -16,7 +16,7 @@ export default function ImpressumPage() {
         <div className="mt-8 space-y-8 text-slate-600">
           <section>
             <h2 className="text-lg font-semibold text-slate-900">
-              Angaben gemäß § 5 TMG
+              Angaben gemäß § 5 DDG
             </h2>
             <dl className="mt-4 space-y-2 text-sm">
               <div>
@@ -28,7 +28,7 @@ export default function ImpressumPage() {
                 <dd>
                   Wolfratshauser Str. 15
                   <br />
-                  8235 Berg, Deutschland
+                  82335 Berg, Deutschland
                 </dd>
               </div>
               <div>

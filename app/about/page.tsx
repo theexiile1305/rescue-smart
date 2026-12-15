@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Über uns",
+  title: "Über uns: Trainer aus dem Rettungsdienst",
   description:
     "Erfahren Sie mehr über Rescue Smart - Ihr Partner für konforme Erste-Hilfe-Ausbildung nach DGUV sowie FeV in Deutschland.",
 };
