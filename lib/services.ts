@@ -9,7 +9,12 @@ export interface ServiceDetail {
   audience: string;
   facts: string[];
   /** Section texts may contain citation markers [[sourceId]]. */
-  sections: { heading: string; text: string }[];
+  sections: {
+    heading: string;
+    text: string;
+    /** Optional table shown after the text. Caption may contain [[sourceId]]. */
+    table?: { caption: string; head: string[]; rows: string[][] };
+  }[];
   /** Typical course topics. DRAFT from the public DGUV/FeV outline: owner must review. */
   curriculum: string[];
   /** Last meaningful content change (YYYY-MM-DD), used for the sitemap. */
@@ -44,11 +49,29 @@ export const services: ServiceDetail[] = [
     ],
     sections: [
       {
-        heading: "Warum Unternehmen Ersthelfende brauchen",
+        heading: "Wie viele Ersthelfende braucht mein Betrieb?",
         text: "Nach § 26 DGUV Vorschrift 1 müssen Unternehmen eine Mindestanzahl ausgebildeter Ersthelfender stellen. Bei 2 bis 20 anwesenden Versicherten genügt eine Person. Darüber sind es in Verwaltungs- und Handelsbetrieben 5 % und in sonstigen Betrieben 10 % der anwesenden Versicherten.[[dguvErsthelfer]] Die Ausbildung dürfen nur dazu ermächtigte Stellen durchführen.[[dguvErsthelfer]]",
+        table: {
+          caption:
+            "Mindestanzahl Ersthelfender nach § 26 DGUV Vorschrift 1.[[dguvErsthelfer]]",
+          head: ["Betrieb", "Mindestanzahl Ersthelfende"],
+          rows: [
+            ["2 bis 20 anwesende Versicherte", "1 Ersthelfer"],
+            [
+              "Mehr als 20 Versicherte, Verwaltungs- und Handelsbetriebe",
+              "5 % der anwesenden Versicherten",
+            ],
+            [
+              "Mehr als 20 Versicherte, sonstige Betriebe",
+              "10 % der anwesenden Versicherten",
+            ],
+            ["Kindertageseinrichtungen", "1 Ersthelfer je Kindergruppe"],
+            ["Hochschulen", "10 % der Beschäftigten"],
+          ],
+        },
       },
       {
-        heading: "Inhalt und Ablauf",
+        heading: "Wie läuft die Ausbildung ab?",
         text: "Der Lehrgang umfasst 9 Unterrichtseinheiten zu je 45 Minuten, also 405 Minuten Unterricht zuzüglich Pausen.[[dguvFaq]] Er muss als Präsenzveranstaltung stattfinden.[[dguvAusbildung]] Die reguläre Kursgröße liegt bei 10 bis 15 Personen und darf mit Unterstützung eines Ausbildungshelfers auf höchstens 20 steigen.[[dguvAusbildung]] Der Inhalt richtet sich nach dem genehmigten Leitfaden.[[dguvFaq]] Bei uns üben Sie anhand realistischer Fallbeispiele. Vorkenntnisse sind nicht nötig.",
       },
       {
@@ -60,11 +83,11 @@ export const services: ServiceDetail[] = [
         text: "Die Ausbildung kann in Ihrem Unternehmen stattfinden oder als offener Kurs in Berg besucht werden. Termine stimmen wir flexibel mit Ihnen ab, auch am Wochenende.",
       },
       {
-        heading: "Kosten",
+        heading: "Was kostet die Ausbildung?",
         text: "Für den Standard-Lehrgang tragen die Unfallversicherungsträger die Lehrgangsgebühren als Pauschale. Eine direkte Abrechnung zwischen Unternehmen und Unfallversicherungsträger ist nicht möglich.[[dguvErsthelfer]] Kosten wie Entgeltfortzahlung und Fahrtkosten trägt das Unternehmen.[[dguvFaq]] Fragen Sie vorab Ihren zuständigen Unfallversicherungsträger. Für ein individuelles Angebot kontaktieren Sie uns.",
       },
       {
-        heading: "Ermächtigte Stelle erkennen",
+        heading: "Woran erkenne ich eine ermächtigte Stelle?",
         text: "Prüfen Sie bei Angeboten, ob die ausbildende Stelle ermächtigt ist. Die DGUV führt dazu eine aktuelle Datenbank. Bei nicht ermächtigten Anbietern ist auch keine Kostenübernahme durch den Unfallversicherungsträger möglich.[[dguvKurse]]",
       },
       {
@@ -103,7 +126,7 @@ export const services: ServiceDetail[] = [
     ],
     sections: [
       {
-        heading: "Die Pflicht zur Fortbildung",
+        heading: "Wie oft müssen Ersthelfende fortgebildet werden?",
         text: "Grundlage ist § 26 Absatz 3 DGUV Vorschrift 1.[[dguvFaq]] Die DGUV beschreibt die Fortbildung als Erste-Hilfe-Training mit 9 Unterrichtseinheiten.[[dguvErsthelfer]] Wird der Zweijahresabstand überschritten, muss die Fortbildung zum nächstmöglichen Zeitpunkt erfolgen. Bis dahin kann die Person zunächst weiter als Ersthelfende eingesetzt werden.[[dguvFaq]]",
       },
       {
@@ -159,7 +182,7 @@ export const services: ServiceDetail[] = [
     ],
     sections: [
       {
-        heading: "Was § 19 FeV verlangt",
+        heading: "Was verlangt § 19 FeV?",
         text: "Die Schulung umfasst mindestens neun Unterrichtseinheiten zu je 45 Minuten, mit theoretischem Unterricht und praktischen Übungen.[[fev19]] Die Bescheinigung muss von einer amtlich anerkannten Stelle stammen.[[fev19]] Ermächtigte Stellen der Unfallversicherungsträger gelten dafür als amtlich anerkannt und dürfen sowohl betriebliche Ersthelfende als auch Führerscheinbewerbende schulen.[[dguvFuehrerschein]]",
       },
       {
